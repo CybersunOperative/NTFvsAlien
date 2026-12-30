@@ -1,5 +1,8 @@
 // Adult xenomorph visuals and gender selection.
 
+/mob/living/carbon/xenomorph
+	var/xeno_gender_pref = 1
+
 /mob/living/carbon/xenomorph/verb/swapgender()
 	set name = "Swap Gender"
 	set desc = "Swap between xeno genders in an instant, nothing compared to evolving. Some may not have textures, PR it yourself."
@@ -44,6 +47,8 @@
 	sync_genital_overlay_alpha()
 	sync_genital_overlay_color()
 	var/xgen = client?.prefs?.xenogender
+	if(isnull(xgen))
+		xgen = xeno_gender_pref
 	if(swapping)
 		if(!COOLDOWN_FINISHED(src, gender_swap_cooldown))
 			to_chat(src, span_xenonotice("You need to wait [DisplayTimeText(COOLDOWN_TIMELEFT(src, gender_swap_cooldown))] more."))
@@ -72,6 +77,7 @@
 			xgen = 3
 		if("Futa")
 			xgen = 4
+	xeno_gender_pref = xgen
 	genital_overlay.vis_flags |= VIS_HIDE
 	genital_overlay.icon = src.icon
 	genital_overlay.icon_state = "none"
