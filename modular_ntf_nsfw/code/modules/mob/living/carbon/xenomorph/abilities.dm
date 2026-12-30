@@ -41,7 +41,7 @@
 		return FALSE
 	if(X.status_flags & INCORPOREAL)
 		to_chat(X, span_warning("We can't do that while incorporeal."))
-	if(A.gender == X.gender && X.client?.prefs?.xenogender != 4)
+	if(A.gender == X.gender && X.get_xeno_gender_pref() != 4)
 		to_chat(X, span_xenonotice("We can't get anywhere [A.gender == FEMALE ? "clam mashing." : "sword fighting."]."))
 		return FALSE
 	log_combat(X, A, "started to use their impregnate ability on")
@@ -65,7 +65,7 @@
 		owner.visible_message(span_warning("[X] fucks [victim]!"), span_warning("We fuck [victim]!"), span_warning("You hear slapping."), 5, victim)
 		if(victim.stat == CONSCIOUS)
 			to_chat(victim, span_warning("[X] fucks you!"))
-		if(X.client?.prefs?.xenogender > 2)
+		if(X.get_xeno_gender_pref() > 2)
 			X.impregify(victim, HOLE_VAGINA, damagemult = 3)
 		else
 			X.xenoimpregify(victim)

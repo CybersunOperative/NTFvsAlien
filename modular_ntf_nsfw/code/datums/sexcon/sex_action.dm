@@ -99,7 +99,7 @@
 		return !require_exposed || human.sexcon_part_exposed("cock")
 	if(isxeno(src))
 		var/mob/living/carbon/xenomorph/xeno = src
-		return xeno.client?.prefs?.xenogender >= 3
+		return xeno.get_xeno_gender_pref() >= 3
 	return gender == MALE
 
 /mob/living/proc/sexcon_has_vagina(require_exposed = FALSE)
@@ -110,7 +110,8 @@
 		return !require_exposed || human.sexcon_part_exposed("vagina")
 	if(isxeno(src))
 		var/mob/living/carbon/xenomorph/xeno = src
-		return xeno.client?.prefs?.xenogender == 2 || xeno.client?.prefs?.xenogender == 4
+		var/xenogender = xeno.get_xeno_gender_pref()
+		return xenogender == 2 || xenogender == 4
 	return gender == FEMALE
 
 /mob/living/proc/sexcon_has_breasts(require_exposed = FALSE)
@@ -121,7 +122,8 @@
 		return !require_exposed || human.sexcon_part_exposed("boobs")
 	if(isxeno(src))
 		var/mob/living/carbon/xenomorph/xeno = src
-		return xeno.client?.prefs?.xenogender == 2 || xeno.client?.prefs?.xenogender == 4
+		var/xenogender = xeno.get_xeno_gender_pref()
+		return xenogender == 2 || xenogender == 4
 	return gender == FEMALE
 
 /mob/living/proc/sexcon_has_testicles(require_exposed = FALSE)
@@ -132,7 +134,7 @@
 		return !require_exposed || human.sexcon_part_exposed("testicles")
 	if(isxeno(src))
 		var/mob/living/carbon/xenomorph/xeno = src
-		return xeno.client?.prefs?.xenogender >= 3
+		return xeno.get_xeno_gender_pref() >= 3
 	return gender == MALE
 
 /mob/living/proc/sexcon_has_tail()

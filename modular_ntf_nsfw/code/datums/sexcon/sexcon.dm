@@ -565,7 +565,7 @@
 		return TRUE //return true for clientless shit anyway
 	if(isxeno(user))
 		var/mob/living/carbon/xenomorph/userxeno = user
-		if(userxeno.client?.prefs?.xenogender >= 3)
+		if(userxeno.get_xeno_gender_pref() >= 3)
 			return TRUE
 	if(ishuman(user))
 		if(user.client?.prefs?.genitalia_cock)
@@ -577,7 +577,7 @@
 		return TRUE //return true for clientless shit anyway
 	if(isxeno(user))
 		var/mob/living/carbon/xenomorph/userxeno = user
-		if(userxeno.client?.prefs?.xenogender >= 3)
+		if(userxeno.get_xeno_gender_pref() >= 3)
 			return TRUE
 	if(ishuman(user))
 		if(user.client?.prefs?.genitalia_testicles)
@@ -604,9 +604,10 @@
 /datum/sex_controller/proc/can_use_breasts()
 	if(!user.client)
 		return TRUE //return true for clientless shit anyway
-	if(isxeno(target))
+	if(isxeno(user))
 		var/mob/living/carbon/xenomorph/userxeno = user
-		if(userxeno.client?.prefs?.xenogender == 2 || userxeno.client?.prefs?.xenogender == 4)
+		var/xenogender = userxeno.get_xeno_gender_pref()
+		if(xenogender == 2 || xenogender == 4)
 			return TRUE
 	if(ishuman(user))
 		if(user.client?.prefs?.genitalia_boobs)

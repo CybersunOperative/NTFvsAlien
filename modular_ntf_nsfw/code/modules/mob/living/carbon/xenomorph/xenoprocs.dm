@@ -28,6 +28,11 @@
 	if(genital_overlay)
 		genital_overlay.color = color
 
+/mob/living/carbon/xenomorph/proc/get_xeno_gender_pref()
+	if(!isnull(client?.prefs?.xenogender))
+		return client.prefs.xenogender
+	return xeno_gender_pref
+
 /mob/living/carbon/xenomorph/set_xeno_alpha(new_alpha)
 	. = ..()
 	sync_genital_overlay_alpha()
@@ -46,9 +51,7 @@
 		return
 	sync_genital_overlay_alpha()
 	sync_genital_overlay_color()
-	var/xgen = client?.prefs?.xenogender
-	if(isnull(xgen))
-		xgen = xeno_gender_pref
+	var/xgen = get_xeno_gender_pref()
 	if(swapping)
 		if(!COOLDOWN_FINISHED(src, gender_swap_cooldown))
 			to_chat(src, span_xenonotice("You need to wait [DisplayTimeText(COOLDOWN_TIMELEFT(src, gender_swap_cooldown))] more."))

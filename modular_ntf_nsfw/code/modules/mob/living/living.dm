@@ -32,20 +32,24 @@
 		if(user.a_intent != INTENT_HELP && !user.sexcon.current_action)
 			user.face_atom(src)
 			face_atom(user)
+			var/user_xeno_gender = 0
+			if(isxeno(user))
+				var/mob/living/carbon/xenomorph/xeno_user = user
+				user_xeno_gender = xeno_user.get_xeno_gender_pref()
 			var/action = /datum/sex_action/rimming // neuter things ig
 			if(sexcon.can_use_penis()) //male target
 				if(user.sexcon.can_use_vagina())
 					action = pick(/datum/sex_action/vaginal_ride_sex, /datum/sex_action/anal_ride_sex, /datum/sex_action/blowjob)
 					if(user.a_intent == INTENT_DISARM)
 						action = /datum/sex_action/facesitting
-				else if(user.sexcon.can_use_penis() || (isxeno(user) && user.client?.prefs?.xenogender > 2)) //gay
+				else if(user.sexcon.can_use_penis() || (isxeno(user) && user_xeno_gender > 2)) //gay
 					action = pick(/datum/sex_action/anal_sex, /datum/sex_action/throat_sex, /datum/sex_action/frotting) //funny frot
 					if(user.a_intent == INTENT_DISARM) //prioritise stamdrain acts
 						action = /datum/sex_action/throat_sex
 				else
 					action = /datum/sex_action/anal_sex
 			else if(sexcon.can_use_vagina()) //female target
-				if(user.sexcon.can_use_penis() || (isxeno(user) && user.client?.prefs?.xenogender <= 2))
+				if(user.sexcon.can_use_penis() || (isxeno(user) && user_xeno_gender <= 2))
 					action = pick(/datum/sex_action/vaginal_sex, /datum/sex_action/anal_sex, /datum/sex_action/throat_sex)
 					if(user.a_intent == INTENT_DISARM)
 						action = /datum/sex_action/throat_sex
