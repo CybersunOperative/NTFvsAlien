@@ -20,6 +20,11 @@
 		update_xeno_gender(src)
 	return .
 
+/mob/living/carbon/xenomorph/Logout()
+	if(!isnull(client?.prefs?.xenogender))
+		xeno_gender_pref = client.prefs.xenogender
+	return ..()
+
 /mob/living/carbon/xenomorph/update_icons(state_change = TRUE)
 	. = ..()
 	if(genital_overlay && !QDELETED(src))
