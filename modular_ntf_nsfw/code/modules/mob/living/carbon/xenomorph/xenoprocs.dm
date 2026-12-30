@@ -31,6 +31,14 @@
 /mob/living/carbon/xenomorph/proc/get_xeno_gender_pref()
 	if(!isnull(client?.prefs?.xenogender))
 		return client.prefs.xenogender
+	switch(gender)
+		if(MALE)
+			xeno_gender_pref = 3
+		if(FEMALE)
+			if(xeno_gender_pref != 4)
+				xeno_gender_pref = 2
+		if(NEUTER)
+			xeno_gender_pref = 1
 	return xeno_gender_pref
 
 /mob/living/carbon/xenomorph/set_xeno_alpha(new_alpha)
